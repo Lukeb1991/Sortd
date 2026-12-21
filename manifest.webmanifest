@@ -1,0 +1,16 @@
+{
+  "name": "Sortd!",
+  "short_name": "Sortd!",
+  "description": "A pastel daily planner: a repeating routine, a to-do list with priorities, and your streaks.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F4FB",
+  "theme_color": "#F7F4FB",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
