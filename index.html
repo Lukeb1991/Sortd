@@ -304,6 +304,76 @@ body.dragmode{user-select:none;-webkit-user-select:none}
 .howto summary{cursor:pointer;font-weight:800}
 .howto ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;color:var(--muted);font-weight:600;font-size:15px}
 
+
+/* Count-up habits */
+.task.cnt{border:0;background:transparent;text-align:left;color:inherit}
+.ring{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--display);color:var(--ink);background:var(--paper)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.5}
+.ring .rbg{stroke:var(--line);stroke:color-mix(in srgb,var(--sc) 30%,var(--paper))}
+.ring .rfg{stroke:var(--sc);stroke-linecap:round}
+.ring b{position:relative}
+.ring.full{background:var(--sc);color:var(--on-strong)}
+.task.cnt:disabled{cursor:default}
+.task.cnt:disabled .ring{opacity:.45}
+.task.cnt:active .ring{transform:scale(.86)}
+.pop .ring{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.edit.minus{width:38px;border-radius:0;font-size:26px;font-weight:700;line-height:1}
+
+/* Mood */
+.card.s-mood{--sb:var(--field);--sc:var(--primary)}
+.s-mood .sicon{font-size:21px}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.moods button{min-width:0;display:grid;justify-items:center;gap:3px;padding:8px 0 6px;border-radius:16px;border:2px solid transparent;background:var(--paper);line-height:1;transition:transform .15s ease,filter .2s ease,opacity .2s ease}
+.moods button span{font-size:26px}
+.moods button small{font-size:12px;font-weight:800;color:var(--muted)}
+.moods button[aria-pressed="true"]{border-color:var(--ink)}
+.moods.picked button[aria-pressed="false"]{filter:grayscale(.85);opacity:.55}
+.moods button:active{transform:scale(.92)}
+.daynote{width:100%;min-width:0;min-height:48px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);padding:10px 14px}
+.mmood{position:absolute;top:2px;right:2px;font-size:11px;line-height:1}
+
+/* Trophies */
+.h2n{font:800 15px/1 var(--body);color:var(--muted);margin-left:6px;letter-spacing:0}
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.trophy{position:relative;background:var(--paper);border-radius:20px;padding:14px 10px 12px;display:grid;gap:4px;justify-items:center;align-content:start;text-align:center;min-width:0}
+.trophy .temoji{font-size:34px;line-height:1.15}
+.trophy b{font-size:15px;font-weight:800;line-height:1.2}
+.trophy small{font-size:13px;color:var(--muted);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.trophy .when{font-weight:800;font-size:12px}
+.trophy.got{background:var(--fire-bg)}
+.trophy.got .when{color:var(--fire-ink)}
+.trophy.locked .temoji{filter:grayscale(1);opacity:.35}
+.trophy.locked b{color:var(--muted)}
+.newtag{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;background:var(--pop);color:var(--on-strong);border-radius:999px;padding:2px 7px}
+.tabs button.hasnew::after{content:"";position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 2px var(--paper)}
+
+/* The Sunday Sort */
+.sortnote,.sorthead,.sortlink{border-radius:26px;background:linear-gradient(135deg,var(--e-bg),var(--m-bg))}
+.sortnote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;padding:18px}
+.sortnote .big{font-size:44px;line-height:1}
+.sortnote h2{font:800 22px/1.15 var(--display);letter-spacing:-.01em}
+.sortnote p{color:var(--muted);font-weight:700;font-size:15px;margin-top:4px}
+.sortnote .primary{grid-column:1/-1;justify-self:start}
+.sorthead{padding:18px;display:grid;gap:10px}
+.sorthead h2{font:800 28px/1.1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.sorthead p{color:var(--muted);font-weight:700}
+.sorthead p b{color:var(--ink)}
+.fweek em{font-style:normal;font-size:17px;line-height:1;min-height:18px}
+.lrow{background:var(--paper);border-radius:18px;padding:12px 12px 12px 16px;display:grid;gap:10px;min-width:0}
+.uplist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.uplist li{background:var(--paper);border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:baseline;min-width:0}
+.uplist time{flex:none;font-weight:800;min-width:96px}
+.uplist span{min-width:0;font-weight:700;overflow-wrap:anywhere}
+.uplist small{display:block;color:var(--muted);font-weight:600;font-size:13.5px}
+.sortlink{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;padding:14px 10px 14px 16px;color:var(--ink)}
+.sortlink .big{font-size:30px;line-height:1}
+.sortlink b{display:block;font-weight:800;font-size:17px}
+.sortlink small{color:var(--muted);font-weight:600;font-size:14px}
+.sortlink .chev{color:var(--muted);display:grid}
+.sortlink,.moods button{-webkit-tap-highlight-color:transparent}
+.sortlink:active{transform:scale(.98)}
+
 /* Streaks */
 .streakpill{display:inline-flex;align-items:center;gap:5px;min-height:40px;border-radius:999px;padding:4px 14px 4px 10px;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);font:800 18px/1 var(--display)}
 .streakpill .fl{display:inline-block;font-size:20px;line-height:1;filter:grayscale(1);opacity:.5;transform-origin:50% 90%}
@@ -420,6 +490,11 @@ main.enter>*,.hero.enter{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 .spark{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:80;will-change:transform,opacity}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:75;transform:translate(-50%,24px);opacity:0;max-width:calc(100% - 32px);width:max-content;background:var(--primary);color:var(--on-primary);font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);text-align:center;pointer-events:none;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .25s ease}
 .toast.show{transform:translate(-50%,0);opacity:1}
+.toast{display:flex;align-items:center;justify-content:center;gap:12px}
+.toast.hasundo{padding:7px 7px 7px 18px;text-align:left}
+/* only the Undo button takes taps, so the message doesn't block the rows under it */
+.toast.show #toast-undo{pointer-events:auto}
+.toast button{flex:none;min-height:38px;border:0;border-radius:999px;background:var(--on-primary);color:var(--primary);font-weight:800;padding:6px 16px}
 .tabs .bar{position:relative}
 .tabs button{position:relative;z-index:1;transition:color .25s ease}
 .tabs .bar.has-slider button[aria-current="page"]{background:transparent}
@@ -511,7 +586,7 @@ const chev=d=>svg(d<0?'<path d="M15 5l-7 7 7 7"/>':'<path d="M9 5l7 7-7 7"/>',22
 
 /* ---------- state ---------- */
 const LS='rinse-repeat-routine-v1';
-const freshPrefs=()=>({times:{r1:'07:00',r2:'12:00',r3:'15:00',r4:'19:00'},name:'',cal:{routine:true,todos:true,alert:0,anyTime:'09:00'},lastBackup:0,backupSnooze:0,colors:Object.assign({},DEFCOL)});
+const freshPrefs=()=>({times:{r1:'07:00',r2:'12:00',r3:'15:00',r4:'19:00'},name:'',cal:{routine:true,todos:true,alert:0,anyTime:'09:00'},lastBackup:0,backupSnooze:0,colors:Object.assign({},DEFCOL),sound:true,sortDone:'',sortCount:0});
 function normTask(t){
   if(!t||typeof t!=='object'||!t.id)return null;
   if(!t.repeat||!t.repeat.type)t.repeat={type:'daily'};
@@ -523,6 +598,7 @@ function normTask(t){
     r.wday=wd>=0&&wd<=6?wd:1;
   }
   if(!SLOTNAME[t.slot])t.slot='any';
+  {const c=Math.round(Number(t.count));if(c>=2&&c<=50){t.count=c;t.unit=String(t.unit||'').slice(0,20)}else{delete t.count;delete t.unit}}
   if(!t.start)t.start=todayIso();
   t.name=String(t.name||'Untitled');
   return t;
@@ -541,22 +617,28 @@ function normTodo(t){
   if(typeof t.order!=='number'||!isFinite(t.order))delete t.order;
   return t;
 }
+/* trophies you've earned: {key:{at:time, seen:true/false}} */
+function cleanAwards(a){const o={};if(a&&typeof a==='object')Object.keys(a).forEach(k=>{const v=a[k];if(/^[a-z0-9]+$/.test(k)&&v&&typeof v.at==='number')o[k]={at:v.at,seen:!!v.seen}});return o}
 function readLocal(){
-  const s={prefs:freshPrefs(),tasks:{},logs:{},todos:{}};
+  const s={prefs:freshPrefs(),tasks:{},logs:{},todos:{},awards:{}};
   try{
     const raw=localStorage.getItem(LS);
     if(raw){
       const p=JSON.parse(raw);
-      if(p.prefs){if(p.prefs.times)Object.assign(s.prefs.times,p.prefs.times);if(typeof p.prefs.name==='string')s.prefs.name=p.prefs.name;if(p.prefs.cal)Object.assign(s.prefs.cal,p.prefs.cal);['lastBackup','backupSnooze'].forEach(k=>{if(typeof p.prefs[k]==='number')s.prefs[k]=p.prefs[k]});if(p.prefs.colors)s.prefs.colors=cleanColors(p.prefs.colors)}
+      if(p.prefs){if(p.prefs.times)Object.assign(s.prefs.times,p.prefs.times);if(typeof p.prefs.name==='string')s.prefs.name=p.prefs.name;if(p.prefs.cal)Object.assign(s.prefs.cal,p.prefs.cal);['lastBackup','backupSnooze','sortCount'].forEach(k=>{if(typeof p.prefs[k]==='number')s.prefs[k]=p.prefs[k]});if(p.prefs.colors)s.prefs.colors=cleanColors(p.prefs.colors);if(typeof p.prefs.sound==='boolean')s.prefs.sound=p.prefs.sound;if(typeof p.prefs.sortDone==='string')s.prefs.sortDone=p.prefs.sortDone}
       Object.keys(p.tasks||{}).forEach(id=>{const t=normTask(p.tasks[id]);if(t)s.tasks[id]=t});
       Object.keys(p.todos||{}).forEach(id=>{const t=normTodo(p.todos[id]);if(t)s.todos[id]=t});
       s.logs=p.logs||{};
+      s.awards=cleanAwards(p.awards);
     }
   }catch(e){}
   return s;
 }
 let S=readLocal();
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+/* undo: a saved copy from just before the last change, when it was made, and photos waiting to be deleted */
+let undoSnap=null, undoAt=0, undoDrops=[], swipeNow=false, trT=null, toastQ=[];
+/* any new change ends the chance to undo the one before (keep=true for saves that aren't your changes) */
+function saveLocal(keep){if(!keep&&undoSnap&&Date.now()-undoAt>400)dropUndo();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 const tick=(d,id)=>(S.logs[d]&&S.logs[d].t&&S.logs[d].t[id])||0;
 /* skipped: marked as ill or away that day, so it doesn't count and doesn't break a streak */
 const skipped=(d,id)=>!!(S.logs[d]&&S.logs[d].s&&S.logs[d].s[id]);
@@ -567,7 +649,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* ---------- saving (in this browser) ---------- */
 let stale=false;
 const syncText=()=>'Saved in this browser on this device.';
-function touch(){saveLocal();render()}
+function touch(){saveLocal();render();scheduleTrophies()}
 function touchMany(){touch()}
 function quiet(){saveLocal();stale=true}
 
@@ -853,6 +935,7 @@ function nextLine(date,today){
 }
 function taskMeta(t,date,today){
   const bits=[];
+  if(t.count)bits.push(esc(countText(t,countShown(date,t))));
   if(t.time)bits.push('at '+t.time);
   if(t.note)bits.push(esc(t.note));
   if(flexible(t)){
@@ -869,6 +952,17 @@ function taskMeta(t,date,today){
 }
 function taskRow(date,t,today){
   const v=tick(date,t.id), sk=!v&&skipped(date,t.id), id='t-'+t.id;
+  if(t.count){
+    /* count-up habit: the whole row is a button that adds one, with a ring that fills up */
+    const n=countShown(date,t), pct=Math.round(n/t.count*100), fut=date>today;
+    const sw=' data-swipe="task" data-id="'+t.id+'" data-date="'+date+'"'+(fut?'':' data-r="'+(v?'Undo':'+1')+'"')+(v?'':' data-l="'+(sk?'Unskip':'Skip')+'"');
+    const lab=esc(t.name)+', '+esc(countText(t,n))+'.'+(fut?'':v?' Done. Tap to take one off.':' Tap to add one.')+(sk?' Skipped.':'');
+    return '<div class="trow kind-r'+(sk?' skipped':'')+'"'+sw+'><div class="swin"><button type="button" class="task cnt'+(v?' done':'')+(just===t.id?' pop':'')+'" id="'+id+'" data-count="'+t.id+'" data-date="'+date+'" aria-label="'+lab+'"'+(fut?' disabled':'')+'>'+
+      '<span class="ring'+(v?' full':'')+'" aria-hidden="true">'+(v?CHECK:'<svg viewBox="0 0 36 36"><circle class="rbg" cx="18" cy="18" r="15.5"/><circle class="rfg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="'+pct+' 100"/></svg><b>'+n+'</b>')+'</span>'+
+      '<span class="tx"><b>'+esc(t.name)+exTag(t)+'</b><small>'+taskMeta(t,date,today)+'</small></span>'+(sk?'<span class="sig skip">Skipped</span>':'<span></span>')+'</button>'+
+      (n>0&&!v&&!fut?'<button type="button" class="edit minus" id="minus-'+t.id+'" data-uncount="'+t.id+'" data-date="'+date+'" aria-label="Take one off '+esc(t.name)+'">&minus;</button>':'')+
+      '<button type="button" class="edit" id="edit-'+t.id+'" data-edit="'+t.id+'" aria-label="Edit '+esc(t.name)+'">'+PEN+'</button></div></div>';
+  }
   const sig=v?(iso(new Date(v))===date?hhmm(v):'Done'):sk?'Skipped':'';
   const sw=' data-swipe="task" data-id="'+t.id+'" data-date="'+date+'"'+(date>today?'':' data-r="'+(v?'Undo':'Done')+'"')+(v?'':' data-l="'+(sk?'Unskip':'Skip')+'"');
   return '<div class="trow kind-r'+(sk?' skipped':'')+'"'+sw+'><div class="swin"><label class="task'+(v?' done':'')+(just===t.id?' pop':'')+'" for="'+id+'">'+
@@ -922,7 +1016,7 @@ function viewToday(){
   const today=todayIso(), date=viewDate||today;
   if(!live().length&&!liveTodos().length)return hello()+quickAdd(date,today,true)+syncFoot();
   const body=todoCard(date,today)+roundsSection(date,today);
-  return examplesNote()+backupNote()+quickAdd(date,today)+(body||'<div class="blank"><p>Nothing planned for '+fmt(date)+'.</p></div>')+skipBar(date,today)+(body?swipeHint():'')+syncFoot();
+  return examplesNote()+backupNote()+sortNote(date,today)+quickAdd(date,today)+(body||'<div class="blank"><p>Nothing planned for '+fmt(date)+'.</p></div>')+moodCard(date,today)+skipBar(date,today)+(body?swipeHint():'')+syncFoot();
 }
 
 /* ---------- routine editor ---------- */
@@ -932,11 +1026,11 @@ function openEditor(id){
   if(t){
     const r=t.repeat;
     if(r.type==='monthly')Object.assign(mo,{mode:r.mode||'date',md:r.md||1,ord:r.ord||1,mwd:r.wday||0});
-    draft=Object.assign({id:t.id,name:t.name,note:t.note||'',slot:t.slot,time:t.time||'',type:r.type==='once'?'daily':r.type,days:(r.days||[parse(t.start).getDay()]).slice(),n:r.n||2,times:r.times||3,start:t.start,end:t.end||'',err:'',confirmDel:false,skipOn:''},mo);
+    draft=Object.assign({id:t.id,name:t.name,note:t.note||'',slot:t.slot,time:t.time||'',type:r.type==='once'?'daily':r.type,days:(r.days||[parse(t.start).getDay()]).slice(),n:r.n||2,times:r.times||3,start:t.start,end:t.end||'',err:'',confirmDel:false,skipOn:'',count:t.count||1,unit:t.unit||''},mo);
     const sd=viewDate||today;
     if(tab==='today'&&showsOn(t,sd)&&!tick(sd,t.id))draft.skipOn=sd;
   }else{
-    draft=Object.assign({id:null,name:'',note:'',slot:currentSlot(),time:'',type:'daily',days:[parse(base).getDay()],n:2,times:3,start:base,end:'',err:'',confirmDel:false,skipOn:''},mo);
+    draft=Object.assign({id:null,name:'',note:'',slot:currentSlot(),time:'',type:'daily',days:[parse(base).getDay()],n:2,times:3,start:base,end:'',err:'',confirmDel:false,skipOn:'',count:1,unit:''},mo);
   }
   if(tab!=='edit'&&tab!=='tedit'&&tab!=='settings')prevTab=tab;
   tab='edit';render();window.scrollTo(0,0);
@@ -968,7 +1062,7 @@ function viewEdit(){
   let del='';
   if(d.id){
     del=d.confirmDel
-      ?'<div class="confirm"><b>Delete this task?</b><span>It comes off your routine and your progress. This can\'t be undone.</span><div class="btns"><button type="button" class="danger" id="del-yes" data-del="yes">Delete it</button><button type="button" class="secondary" id="del-no" data-del="no">Keep it</button></div></div>'
+      ?'<div class="confirm"><b>Delete this task?</b><span>It comes off your routine and your progress. You can undo it straight after.</span><div class="btns"><button type="button" class="danger" id="del-yes" data-del="yes">Delete it</button><button type="button" class="secondary" id="del-no" data-del="no">Keep it</button></div></div>'
       :'<button type="button" class="linkbtn" id="del-ask" data-del="ask">Delete this task</button>';
   }
   return '<form class="editor" id="edit-form" novalidate autocomplete="off">'+
@@ -977,6 +1071,8 @@ function viewEdit(){
     '<fieldset class="field"><legend>When in the day</legend><div class="seg five">'+SLOTS.map(s=>seg('slot',s[0],s[1],d.slot,'s-'+s[0])).join('')+'</div></fieldset>'+
     '<div class="field"><label for="f-time">Set time <span>optional</span></label><div class="inline"><input type="time" id="f-time" data-f="time" value="'+esc(d.time)+'"><button type="button" class="secondary small" id="clear-time" data-clear="time">Clear</button></div></div>'+
     '<fieldset class="field"><legend>Repeat</legend><div class="seg wide">'+TYPES.map(x=>seg('type',x[0],x[1],d.type)).join('')+'</div>'+(extra?'<div class="extra">'+extra+'</div>':'')+'</fieldset>'+
+    '<div class="field"><span class="flabel">Count it <span>for things you do more than once a day, like glasses of water</span></span>'+stepper('count',d.count>1?d.count+' times a day':'Once a day','Fewer times','More times')+
+      (d.count>1?'<input type="text" id="f-unit" data-f="unit" maxlength="20" placeholder="What you\'re counting, like glasses" aria-label="What you\'re counting" value="'+esc(d.unit)+'"><p class="fine">Tap it on Today to add one. It\'s ticked off when you reach '+d.count+'.</p>':'')+'</div>'+
     '<div class="twocol"><div class="field"><label for="f-start">Starts</label><input type="date" id="f-start" data-f="start" value="'+esc(d.start)+'"></div>'+
       '<div class="field"><label for="f-end">Ends <span>optional</span></label><div class="inline"><input type="date" id="f-end" data-f="end" value="'+esc(d.end)+'"><button type="button" class="secondary small" id="clear-end" data-clear="end">Clear</button></div></div></div>'+
     skip+(d.err?'<p class="err" id="f-err" role="alert">'+esc(d.err)+'</p>':'')+
@@ -996,6 +1092,7 @@ function saveDraft(){
   if(d.type==='days')t.repeat.days=WEEK.filter(w=>d.days.indexOf(w)>=0);
   if(d.type==='every')t.repeat.n=d.n;
   if(d.type==='weekly')t.repeat.times=d.times;
+  if(d.count>1){t.count=d.count;const un=String(d.unit||'').trim().slice(0,20);if(un)t.unit=un}
   if(d.type==='monthly'){t.repeat.mode=d.mode==='weekday'?'weekday':'date';t.repeat.md=Number(d.md)||1;t.repeat.ord=Number(d.ord)||1;t.repeat.wday=Number(d.mwd)||0}
   S.tasks[id]=t;
   closeEditor(true);
@@ -1035,7 +1132,7 @@ function viewTodoEdit(){
   let del='';
   if(d.id){
     del=d.confirmDel
-      ?'<div class="confirm"><b>Delete this to-do?</b><span>Its photos are deleted too. This can\'t be undone.</span><div class="btns"><button type="button" class="danger" id="tdel-yes" data-tdel="yes">Delete it</button><button type="button" class="secondary" id="tdel-no" data-tdel="no">Keep it</button></div></div>'
+      ?'<div class="confirm"><b>Delete this to-do?</b><span>Its photos are deleted too. You can undo it straight after.</span><div class="btns"><button type="button" class="danger" id="tdel-yes" data-tdel="yes">Delete it</button><button type="button" class="secondary" id="tdel-no" data-tdel="no">Keep it</button></div></div>'
       :'<button type="button" class="linkbtn" id="tdel-ask" data-tdel="ask">Delete this to-do</button>';
   }
   return '<form class="editor" id="todo-form" novalidate autocomplete="off">'+
@@ -1181,6 +1278,7 @@ function viewRoutine(){
     if(!list.length)return;
     h+='<section class="card s-'+s[0]+'"><div class="cardhead"><span class="sicon">'+ICON[s[0]]+'</span><h3>'+s[1]+'</h3>'+(s[0]!=='any'?'<time>from '+S.prefs.times[s[0]]+'</time>':'')+'</div><div class="rows">'+list.map(t=>{
       const bits=[repeatText(t)];
+      if(t.count)bits.push(t.count+' '+esc(t.unit||'times')+' a day');
       if(t.time)bits.push('at '+t.time);
       if(t.start>today)bits.push('starts '+fmt(t.start));
       if(t.end)bits.push(t.end<today?'ended '+fmt(t.end):'until '+fmt(t.end));
@@ -1206,7 +1304,7 @@ function viewProgress(){
     '<div class="stat s-r3"><b>'+perfect+'</b><span>'+(perfect===1?'day':'days')+' with every routine task done, last 4 weeks</span></div>'+
     '<div class="stat s-r4"><b>'+topN+'</b><span>'+(top?'🔥 longest habit run: '+esc(top.name):'longest habit run going')+'</span></div>'+
     '<div class="stat s-todo"><b>'+tdone+'</b><span>'+(tdone===1?'to-do':'to-dos')+' ticked off this week</span></div></div>';
-  if(!all.length)return '<section class="sect">'+stats+'</section><div class="blank"><p>Add some routine tasks and tick them off to see your streaks here.</p></div>'+syncFoot();
+  if(!all.length)return '<section class="sect">'+stats+'</section><div class="blank"><p>Add some routine tasks and tick them off to see your streaks here.</p></div>'+trophyShelf()+syncFoot();
   const hs=addDays(ws,-21);
   let heat=['M','T','W','T','F','S','S'].map(x=>'<span class="hd" aria-hidden="true">'+x+'</span>').join('');
   for(let i=0;i<28;i++){
@@ -1236,20 +1334,34 @@ function viewProgress(){
     else line='🔥 '+streak(t,today)+' in a row · Best '+bestStreak(t,today)+(sched?' · '+Math.round(done/sched*100)+'%':'');
     return '<div class="habit s-'+t.slot+'"><div class="ht"><b>'+esc(t.name)+'</b><span>'+line+'</span></div><div class="strip" role="img" aria-label="'+esc(t.name)+', last 4 weeks: '+done+' done">'+dots+'</div></div>';
   }).join('');
-  return '<section class="sect">'+streakCard(today)+stats+'</section>'+
+  return '<section class="sect">'+streakCard(today)+stats+sortLink()+'</section>'+
     '<section class="sect"><h2>Last 4 weeks</h2><div class="card"><div class="heat">'+heat+'</div>'+legend+'</div><p class="fine">Times-a-week tasks only count on days you did them. Skipped tasks and to-dos aren\'t counted here.</p></section>'+
     '<section class="sect"><h2>By habit</h2><div class="rows">'+habits+'</div><p class="fine">Filled: done. Faded: skipped. Dashed: missed. Tiny dot: not due that day. Ring: still to do today.</p></section>'+
-    syncFoot();
+    trophyShelf()+syncFoot();
 }
 
 /* ---------- celebrations ---------- */
 const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
-function toast(msg){
+function toast(msg,u,opt){
   const el=document.getElementById('toast');if(!el)return;
-  el.textContent=msg;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
-  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);
+  opt=opt||{};
+  /* trophy messages wait their turn instead of replacing what's showing */
+  if(opt.queue&&el.classList.contains('show')){toastQ.push({msg,fn:opt.fn});return}
+  if(undoSnap&&u!==undoSnap)dropUndo();
+  if(u){undoSnap=u;undoAt=Date.now()}
+  el.innerHTML='<span>'+esc(msg)+'</span>'+(u?'<button type="button" id="toast-undo" data-undo="1">Undo</button>':'');
+  el.classList.toggle('hasundo',!!u);
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  if(opt.fn)opt.fn();
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>{
+    el.classList.remove('show');
+    if(u&&undoSnap===u)dropUndo();
+    const nx=toastQ.shift();
+    if(nx)setTimeout(()=>toast(nx.msg,null,{fn:nx.fn}),450);
+  },u?5000:2600);
 }
 function burst(x,y,cols,n,spread){
   for(let i=0;i<n;i++){
@@ -1305,8 +1417,9 @@ function dayState(d){
 }
 const CARDEMOJI={r1:'🌅',r2:'☀️',r3:'🌤️',r4:'🌙',any:'✨',todo:'✅'};
 const MILESTONES=[3,5,7,10,14,21,30,50,75,100,150,200,365];
-function cheer(date,inputId,before,task){
-  sparkAt(document.getElementById(inputId));buzz();
+function cheer(date,inputId,before,task,u,label){
+  const src=document.getElementById(inputId);
+  sparkAt(src&&src.querySelector&&src.querySelector('.ring')||src);buzz();
   const after=dayState(date), today=todayIso(), nm=(S.prefs.name||'').trim();
   const ds=date===today&&after.lit&&!before.lit?dayStreak(today):0;
   if(ds){
@@ -1318,13 +1431,15 @@ function cheer(date,inputId,before,task){
     const card=document.querySelector('[data-card="'+k+'"]');
     if(card&&!reduced()){card.classList.remove('cheer');void card.offsetWidth;card.classList.add('cheer');sparkAt(card.querySelector('.sicon'),22,70)}
   }
-  if(date===today&&after.all&&!before.all){rain();toast('🎉 All sorted for today!'+(ds?' 🔥 '+plural(ds,'day')+' in a row.':nm?' Nice one, '+nm+'.':''));return}
-  if(ds){toast((ds>=7&&MILESTONES.indexOf(ds)>=0?'🏆 ':'🔥 ')+ds+'-day streak! Routine done for today.');return}
-  if(k){toast(CARDEMOJI[k]+' '+(k==='todo'?'To-dos sorted!':k==='any'?'Any time tasks done!':SLOTNAME[k]+' sorted!'));return}
+  if(date===today&&after.all&&!before.all){rain();sound('all');toast('🎉 All sorted for today!'+(ds?' 🔥 '+plural(ds,'day')+' in a row.':nm?' Nice one, '+nm+'.':''),u);return}
+  if(ds){sound('streak');toast((ds>=7&&MILESTONES.indexOf(ds)>=0?'🏆 ':'🔥 ')+ds+'-day streak! Routine done for today.',u);return}
+  if(k){sound('card');toast(CARDEMOJI[k]+' '+(k==='todo'?'To-dos sorted!':k==='any'?'Any time tasks done!':SLOTNAME[k]+' sorted!'),u);return}
+  sound('tick');
   if(task&&date===today&&!flexible(task)){
     const s=streak(task,today);
-    if(MILESTONES.indexOf(s)>=0)toast('🔥 '+s+' in a row: '+task.name);
+    if(MILESTONES.indexOf(s)>=0){toast('🔥 '+s+' in a row: '+task.name,u);return}
   }
+  if(swipeNow)toast('✅ Ticked off: '+(task?task.name:label||''),u);
 }
 function placeSlider(){
   const bar=document.querySelector('.tabs .bar'), act=bar&&bar.querySelector('button[aria-current="page"]'), sl=bar&&bar.querySelector('.slider');
@@ -1335,6 +1450,7 @@ function placeSlider(){
 }
 function afterRender(){
   placeSlider();
+  markNewTab();
   applySearch();
   const ti=document.querySelector('.track i');
   if(ti){
@@ -1399,7 +1515,7 @@ function buildIcs(){
     if(!d||!rule)return;
     const title=flexible(t)?t.name+' ('+plural(t.repeat.times||3,'time')+' this week)':t.name;
     L.push('BEGIN:VEVENT','UID:sortd-routine-'+t.id+'@sortd','DTSTAMP:'+now,'DTSTART:'+icsDate(d)+'T'+icsTime(taskTime(t)),'DURATION:PT15M','RRULE:'+rule,
-      'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc('Sortd! routine: '+repeatText(t)+(t.note?'. '+t.note:'')),'TRANSP:TRANSPARENT');
+      'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc('Sortd! routine: '+repeatText(t)+(t.count?', '+t.count+' '+(t.unit||'times')+' a day':'')+(t.note?'. '+t.note:'')),'TRANSP:TRANSPARENT');
     L.push(...alarm(title),'END:VEVENT');nR++;
   });
   if(c.todos)liveTodos().filter(t=>!t.done&&t.due&&t.due>=today).sort(byPri).forEach(t=>{
@@ -1483,7 +1599,7 @@ function aboutSection(){
     :persisted===false?'Your browser could clear Sortd!\'s data if your device runs low on space, so keep a backup.':'';
   return '<section class="sect"><h2>About</h2><div class="setting"><p class="fine">'+off+'</p>'+(keep?'<p class="fine">'+keep+'</p>':'')+'</div></section>';
 }
-function viewSettings(){return backupSection()+colourSection()+calSection()+timesSection()+nameSection()+aboutSection()+syncFoot()}
+function viewSettings(){return backupSection()+colourSection()+soundSection()+calSection()+timesSection()+nameSection()+aboutSection()+syncFoot()}
 
 /* ---------- backup and restore ---------- */
 function backupNote(){
@@ -1507,7 +1623,7 @@ async function makeBackup(withPhotos){
     Object.values(S.todos).forEach(t=>{if(t&&!t.removed)(t.photos||[]).forEach(id=>ids.add(id))});
     for(const id of ids){try{const b=await localPhotos.get(id);if(b)photos.push({id,type:b.type||'image/jpeg',data:await blobToB64(b)})}catch(e){}}
   }
-  return {app:'Sortd!',kind:'backup',version:1,saved:new Date().toISOString(),data:{prefs:S.prefs,tasks:S.tasks,logs:S.logs,todos:S.todos},folded,photos};
+  return {app:'Sortd!',kind:'backup',version:1,saved:new Date().toISOString(),data:{prefs:S.prefs,tasks:S.tasks,logs:S.logs,todos:S.todos,awards:S.awards},folded,photos};
 }
 function downloadFile(file){
   const url=URL.createObjectURL(file), a=document.createElement('a');
@@ -1540,16 +1656,19 @@ function handleRestoreFile(f){
 }
 async function applyRestore(){
   const b=pendingRestore;if(!b)return;
-  const d=b.data, s={prefs:freshPrefs(),tasks:{},logs:{},todos:{}};
+  const d=b.data, s={prefs:freshPrefs(),tasks:{},logs:{},todos:{},awards:cleanAwards(b.data.awards)};
   const bp=d.prefs||{};
   if(bp.times)Object.assign(s.prefs.times,bp.times);
   if(typeof bp.name==='string')s.prefs.name=bp.name.slice(0,30);
   if(bp.cal)Object.assign(s.prefs.cal,bp.cal);
   if(bp.colors)s.prefs.colors=cleanColors(bp.colors);
+  if(typeof bp.sound==='boolean')s.prefs.sound=bp.sound;
+  if(typeof bp.sortDone==='string')s.prefs.sortDone=bp.sortDone;
+  if(typeof bp.sortCount==='number')s.prefs.sortCount=bp.sortCount;
   const saved=Date.parse(b.saved);s.prefs.lastBackup=isNaN(saved)?Date.now():saved;
   Object.keys(d.tasks||{}).forEach(id=>{const t=normTask(clone(d.tasks[id]));if(t)s.tasks[id]=t});
   Object.keys(d.todos||{}).forEach(id=>{const t=normTodo(clone(d.todos[id]));if(t)s.todos[id]=t});
-  if(d.logs&&typeof d.logs==='object')Object.keys(d.logs).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d.logs[k]&&typeof d.logs[k].t==='object'){const L={t:clone(d.logs[k].t)};if(d.logs[k].s&&typeof d.logs[k].s==='object')L.s=clone(d.logs[k].s);s.logs[k]=L}});
+  if(d.logs&&typeof d.logs==='object')Object.keys(d.logs).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d.logs[k]&&typeof d.logs[k].t==='object'){const src=d.logs[k], L={t:clone(src.t)};['s','c'].forEach(x=>{if(src[x]&&typeof src[x]==='object')L[x]=clone(src[x])});if(typeof src.m==='number'&&src.m>=1&&src.m<=5)L.m=src.m;if(typeof src.n==='string')L.n=src.n.slice(0,140);s.logs[k]=L}});
   try{
     if(canLocal){
       await idbDo('readwrite',st=>st.clear());
@@ -1561,7 +1680,7 @@ async function applyRestore(){
     }
   }catch(e){restoreMsg='Your tasks were restored, but some photos couldn\'t be saved on this device.'}
   Object.keys(purl).forEach(k=>{URL.revokeObjectURL(purl[k]);delete purl[k]});
-  S=s;applyTheme();folded=(b.folded&&typeof b.folded==='object')?b.folded:{};saveFolded();saveLocal();
+  undoSnap=null;undoDrops=[];S=s;applyTheme();folded=(b.folded&&typeof b.folded==='object')?b.folded:{};saveFolded();saveLocal();
   pendingRestore=null;viewDate=null;render();
   toast('Backup restored');
 }
@@ -1574,14 +1693,14 @@ function setSkip(d,id,on){
   else if(L.s){delete L.s[id];if(!Object.keys(L.s).length)delete L.s}
 }
 function skipDay(d,on){
-  let n=0;
+  let n=0;const u=beginUndo();
   itemsOn(d).forEach(t=>{
     if(tick(d,t.id))return;
     const s=skipped(d,t.id);
     if(on&&!s){setSkip(d,t.id,true);n++}else if(!on&&s){setSkip(d,t.id,false);n++}
   });
   touch();
-  toast(on?'💤 Skipped '+plural(n,'task')+'. Your streaks are safe.':plural(n,'skip')+' undone');
+  sound('skip');toast(on?'💤 Skipped '+plural(n,'task')+'. Your streaks are safe.':plural(n,'skip')+' undone',u);
 }
 function skipBar(date,today){
   const its=itemsOn(date).filter(t=>!tick(date,t.id));
@@ -1639,7 +1758,7 @@ function monthGrid(date,today){
   const dueOn={};liveTodos().forEach(t=>{if(!t.done&&t.due)dueOn[t.due]=1});
   for(let n=1;n<=dim;n++){
     const x=y+'-'+pad(mo+1)+'-'+pad(n), dot=dayDot(x,today), due=x>today&&dueOn[x];
-    cells+='<button type="button" class="md'+(x===date?' sel':'')+(x===today?' now':'')+'" id="md-'+n+'" data-pick="'+x+'" aria-label="'+fmt(x)+(x===today?', today':'')+(due?', to-dos due':'')+'" aria-pressed="'+(x===date)+'">'+n+(dot?'<i class="'+dot+'"></i>':due?'<i class="due"></i>':'')+'</button>';
+    cells+='<button type="button" class="md'+(x===date?' sel':'')+(x===today?' now':'')+'" id="md-'+n+'" data-pick="'+x+'" aria-label="'+fmt(x)+(x===today?', today':'')+(due?', to-dos due':'')+(moodOf(x)?', felt '+moodN(moodOf(x)):'')+'" aria-pressed="'+(x===date)+'">'+n+(dot?'<i class="'+dot+'"></i>':due?'<i class="due"></i>':'')+(moodOf(x)?'<span class="mmood" aria-hidden="true">'+moodE(moodOf(x))+'</span>':'')+'</button>';
   }
   return '<div class="month" id="cal-grid"><div class="mhead"><button type="button" class="arrow" id="prev-month" data-mshift="-1" aria-label="Previous month">'+chev(-1)+'</button><b>'+MLONG[mo]+' '+y+'</b><button type="button" class="arrow" id="next-month" data-mshift="1" aria-label="Next month">'+chev(1)+'</button></div><div class="mgrid">'+cells+'</div></div>';
 }
@@ -1707,6 +1826,232 @@ function colourSection(){
     '</div></section>';
 }
 
+/* ---------- undo ---------- */
+/* Before a change you might regret, Sortd! keeps a copy of your tasks, ticks and to-dos, and the message that follows
+   has an Undo button for 5 seconds. Photos from deleted to-dos are only removed once that chance has gone. */
+function flushDrops(){if(undoDrops.length){const ids=undoDrops;undoDrops=[];dropAssets(ids)}}
+function dropUndo(){
+  undoSnap=null;flushDrops();
+  const b=document.getElementById('toast-undo');if(b)b.remove();
+  const el=document.getElementById('toast');if(el)el.classList.remove('hasundo');
+}
+function beginUndo(){dropUndo();return JSON.stringify({tasks:S.tasks,logs:S.logs,todos:S.todos})}
+function later(ids){undoDrops=undoDrops.concat(ids||[])}
+function doUndo(){
+  if(!undoSnap)return;
+  const o=JSON.parse(undoSnap);undoSnap=null;undoDrops=[];
+  S.tasks=o.tasks;S.logs=o.logs;S.todos=o.todos;
+  saveLocal(true);render();sound('undo');toast('↩️ Undone');
+}
+
+/* ---------- sounds: little chimes made on the fly with the Web Audio API, so there are no sound files ---------- */
+let actx=null;
+function audio(){
+  if(S.prefs.sound===false)return null;
+  try{
+    if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C()}
+    if(actx.state==='suspended')actx.resume();
+    return actx;
+  }catch(e){return null}
+}
+/* each note: [frequency, start in seconds, length in seconds] */
+const NOTES={
+  tick:[[880,0,.16],[1318.5,.07,.26]],
+  card:[[784,0,.16],[987.8,.08,.16],[1174.7,.16,.34]],
+  all:[[523.3,0,.18],[659.3,.09,.18],[784,.18,.18],[1046.5,.27,.6]],
+  streak:[[587.3,0,.14],[880,.08,.14],[1174.7,.16,.45]],
+  trophy:[[1046.5,0,.14],[1318.5,.08,.14],[1568,.16,.14],[2093,.24,.55]],
+  undo:[[523.3,0,.1],[392,.07,.2]],
+  skip:[[659.3,0,.12],[493.9,.08,.22]]
+};
+const STEPS=[0,2,4,7,9,12,14,16,19,21,24];
+function sound(k,step){
+  const ac=audio();if(!ac)return;
+  const t0=ac.currentTime+.02;
+  const notes=k==='count'?[[523.3*Math.pow(2,STEPS[Math.min(Math.max(step||1,1),11)-1]/12),0,.18]]:NOTES[k];
+  if(!notes)return;
+  notes.forEach(n=>{
+    /* the note plus a soft overtone, so it rings like a small bell */
+    [[1,.16],[2,.045]].forEach(h=>{
+      const o=ac.createOscillator(), g=ac.createGain(), s=t0+n[1];
+      o.type='sine';o.frequency.value=n[0]*h[0];
+      g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(h[1],s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+n[2]);
+      o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+n[2]+.05);
+    });
+  });
+}
+function soundSection(){
+  return '<section class="sect"><h2>Sounds</h2><div class="setting"><label class="opt" for="set-sound"><input type="checkbox" id="set-sound" data-sound="1"'+(S.prefs.sound!==false?' checked':'')+'>Play a little chime when you tick things off</label>'+
+    '<p class="fine">On iPhone, you may not hear them when your phone is on silent.</p></div></section>';
+}
+
+/* ---------- count-up habits, like 8 glasses of water ---------- */
+const cnt=(d,id)=>(S.logs[d]&&S.logs[d].c&&S.logs[d].c[id])||0;
+const dayLog=d=>{const L=S.logs[d]||(S.logs[d]={t:{}});if(!L.t)L.t={};return L};
+const countShown=(d,t)=>tick(d,t.id)?t.count:Math.min(cnt(d,t.id),t.count-1);
+const countText=(t,n)=>n+' of '+t.count+(t.unit?' '+t.unit:'');
+function bumpCount(d,id,dir){
+  const t=S.tasks[id], today=todayIso();
+  if(!t||!t.count||d>today)return;
+  const before=dayState(d), was=!!tick(d,id), cur=countShown(d,t);
+  /* tapping a finished one takes it back by one, like unticking */
+  const n=dir>0?(was?t.count-1:cur+1):Math.max(0,cur-1);
+  if(n===cur)return;
+  const u=beginUndo(), L=dayLog(d);
+  if(!L.c)L.c={};
+  if(n)L.c[id]=n;else delete L.c[id];
+  if(n>=t.count){L.t[id]=Date.now();if(L.s)delete L.s[id]}else delete L.t[id];
+  if(!Object.keys(L.c).length)delete L.c;
+  just=id;touch();
+  if(n>=t.count){cheer(d,'t-'+id,before,t,u);return}
+  if(dir>0&&!was){const el=document.getElementById('t-'+id);sparkAt(el&&el.querySelector('.ring'),6,26);buzz();sound('count',n);if(swipeNow)toast('➕ '+countText(t,n)+': '+t.name,u);return}
+  sound('undo');
+  if(swipeNow)toast('↩️ '+countText(t,n)+': '+t.name,u);
+}
+
+/* ---------- mood and a line about the day ---------- */
+const MOODS=[[1,'😫','Rough'],[2,'😕','Meh'],[3,'😐','Okay'],[4,'🙂','Good'],[5,'😄','Great']];
+const moodOf=d=>(S.logs[d]&&S.logs[d].m)||0;
+const moodE=k=>(MOODS.find(m=>m[0]===k)||[])[1]||'';
+const moodN=k=>(MOODS.find(m=>m[0]===k)||[])[2]||'';
+function moodCard(date,today){
+  if(date>today)return '';
+  const m=moodOf(date), note=(S.logs[date]&&S.logs[date].n)||'';
+  const q=date===today?'How\'s today going?':date===addDays(today,-1)?'How was yesterday?':'How was '+fmt(date)+'?';
+  return '<section class="card s-mood" data-card="mood"><div class="cardhead"><span class="sicon" aria-hidden="true">'+(m?moodE(m):'💭')+'</span><h3>'+q+'</h3></div>'+
+    '<div class="moods'+(m?' picked':'')+'" role="group" aria-label="Your mood">'+MOODS.map(x=>'<button type="button" id="mood-'+x[0]+'" data-mood="'+x[0]+'" aria-pressed="'+(m===x[0])+'" aria-label="'+x[2]+'"><span aria-hidden="true">'+x[1]+'</span><small aria-hidden="true">'+x[2]+'</small></button>').join('')+'</div>'+
+    '<input type="text" class="daynote" id="day-note" data-daynote="'+date+'" maxlength="140" placeholder="One line about your day" aria-label="One line about your day" value="'+esc(note)+'"></section>';
+}
+
+/* ---------- trophies ---------- */
+function allTicks(){let n=0;Object.keys(S.logs).forEach(d=>{const L=S.logs[d];if(L&&L.t)n+=Object.keys(L.t).filter(id=>S.tasks[id]).length});return n}
+const todosDone=()=>Object.values(S.todos).filter(t=>t&&t.done).length;
+function perfectWeek(today){
+  const first=firstStart();if(!first)return false;
+  let ws=weekStart(first);
+  for(let i=0;i<110&&addDays(ws,6)<=today;i++){
+    let lit=0,ok=true;
+    for(let j=0;j<7;j++){const v=dayDone(addDays(ws,j));if(v===0){ok=false;break}if(v===1)lit++}
+    if(ok&&lit>=5)return true;
+    ws=addDays(ws,7);
+  }
+  return false;
+}
+function earlyBird(){
+  return Object.keys(S.logs).some(d=>{const L=S.logs[d];return L&&L.t&&Object.keys(L.t).some(id=>{const t=S.tasks[id];if(!t||t.slot!=='r1')return false;const x=new Date(L.t[id]);return iso(x)===d&&x.getHours()<7})});
+}
+const bestDays=(m,td)=>m.best===undefined?(m.best=bestDayStreak(td)):m.best;
+const tickCount=m=>m.ticks===undefined?(m.ticks=allTicks()):m.ticks;
+/* [key, emoji, name, how to earn it, check] */
+const TROPHIES=[
+  ['first','🌱','First tick','Tick off anything.',()=>allTicks()+todosDone()>0],
+  ['streak3','🔥','Warming up','Finish your routine 3 days in a row.',(td,m)=>bestDays(m,td)>=3],
+  ['streak7','🔥','On fire','Finish your routine 7 days in a row.',(td,m)=>bestDays(m,td)>=7],
+  ['week','🌈','Perfect week','Finish your routine every day from Monday to Sunday.',td=>perfectWeek(td)],
+  ['streak30','🏆','Unstoppable','Finish your routine 30 days in a row.',(td,m)=>bestDays(m,td)>=30],
+  ['streak100','💎','Legend','Finish your routine 100 days in a row.',(td,m)=>bestDays(m,td)>=100],
+  ['habit10','⭐','Habit hero','Do one habit 10 times in a row.',td=>live().some(t=>!flexible(t)&&bestStreak(t,td)>=10)],
+  ['early','🌅','Early bird','Tick off a morning task before 7am.',earlyBird],
+  ['count','💧','Counted','Hit the target on a count-up habit.',()=>live().some(t=>t.count&&Object.keys(S.logs).some(d=>tick(d,t.id)))],
+  ['ticks100','💯','Century','Tick off 100 routine tasks.',(td,m)=>tickCount(m)>=100],
+  ['ticks500','🚀','Sky high','Tick off 500 routine tasks.',(td,m)=>tickCount(m)>=500],
+  ['todos10','✅','Getting things done','Tick off 10 to-dos.',()=>todosDone()>=10],
+  ['todos50','🧹','Clean sweep','Tick off 50 to-dos.',()=>todosDone()>=50],
+  ['list','☑️','Checked off','Finish a checklist with 3 or more items.',()=>Object.values(S.todos).some(t=>t&&t.items&&t.items.length>=3&&t.items.every(i=>i.done))],
+  ['mood7','📔','Dear diary','Say how your day went on 7 days.',()=>Object.keys(S.logs).filter(d=>S.logs[d]&&S.logs[d].m).length>=7],
+  ['rest','🛌','Rest day','Skip a day when you need to. Rest counts too.',()=>Object.keys(S.logs).some(d=>S.logs[d]&&S.logs[d].s&&Object.keys(S.logs[d].s).length)],
+  ['sunday','🧺','Sunday sorted','Finish The Sunday Sort.',()=>!!S.prefs.sortDone]
+];
+function scheduleTrophies(){clearTimeout(trT);trT=setTimeout(()=>checkTrophies(false),700)}
+function checkTrophies(silent){
+  const today=todayIso(), memo={}, got=[];
+  TROPHIES.forEach(tr=>{if(S.awards[tr[0]])return;let ok=false;try{ok=!!tr[4](today,memo)}catch(e){}if(ok){S.awards[tr[0]]={at:Date.now(),seen:false};got.push(tr)}});
+  if(!got.length)return got;
+  saveLocal(true);markNewTab();
+  if(!silent)got.forEach(tr=>toast(tr[1]+' Trophy unlocked: '+tr[2]+'!',null,{queue:true,fn:()=>{sound('trophy');trophyBurst()}}));
+  return got;
+}
+function trophyBurst(){
+  const el=document.getElementById('toast');if(!el||reduced())return;
+  const r=el.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,['--pop','--d','--a','--e','--m','--n'].map(cssv),28,110);
+}
+function markNewTab(){const b=document.getElementById('tab-progress');if(b)b.classList.toggle('hasnew',Object.values(S.awards).some(a=>!a.seen))}
+function seeTrophies(){let ch=false;Object.values(S.awards).forEach(a=>{if(!a.seen){a.seen=true;ch=true}});if(ch){saveLocal(true);markNewTab()}}
+function trophyShelf(){
+  const aw=S.awards, n=TROPHIES.filter(t=>aw[t[0]]).length;
+  const tiles=TROPHIES.map(tr=>{
+    const a=aw[tr[0]];
+    return '<div class="trophy '+(a?'got':'locked')+'">'+(a&&!a.seen?'<i class="newtag">New</i>':'')+'<span class="temoji" aria-hidden="true">'+tr[1]+'</span><b>'+tr[2]+'</b><small>'+esc(tr[3])+'</small>'+(a?'<small class="when">Earned '+fmt(iso(new Date(a.at)))+'</small>':'<small class="when">Not yet</small>')+'</div>';
+  }).join('');
+  return '<section class="sect" id="trophies"><h2>Trophies <span class="h2n">'+n+' of '+TROPHIES.length+'</span></h2><div class="trophies">'+tiles+'</div></section>';
+}
+
+/* ---------- The Sunday Sort: a weekly look back and tidy-up ---------- */
+/* it looks at the week ending on Sunday: this week on a Sunday, otherwise last week */
+const sortWeek=today=>parse(today).getDay()===0?weekStart(today):addDays(weekStart(today),-7);
+function sortMoveTo(today){const mon=addDays(sortWeek(today),7);return mon<today?today:mon}
+const dayWord=(d,today)=>d===today?'today':d===addDays(today,1)?'tomorrow':fmt(d);
+function sortNote(date,today){
+  if(date!==today||(!live().length&&!liveTodos().length))return '';
+  const dow=parse(today).getDay();
+  if((dow!==0&&dow!==1)||S.prefs.sortDone===sortWeek(today))return '';
+  return '<section class="sortnote"><span class="big" aria-hidden="true">🧺</span><div><h2>'+(dow===0?'It\'s time for The Sunday Sort':'Missed The Sunday Sort?')+'</h2><p>'+(dow===0?'Look back at your week, tidy up loose ends and get set for the next one.':'There\'s still time to look back at last week and tidy up loose ends.')+'</p></div>'+
+    '<button type="button" class="primary" id="sort-start" data-sort="1">Start the Sunday Sort</button></section>';
+}
+const sortLink=()=>'<button type="button" class="sortlink" id="sort-open" data-sort="1"><span class="big" aria-hidden="true">🧺</span><span><b>The Sunday Sort</b><small>Look back at your week and get set for the next one</small></span><span class="chev">'+chev(1)+'</span></button>';
+function viewSort(){
+  const today=todayIso(), ws=sortWeek(today), we=addDays(ws,6), mv=sortMoveTo(today), mvw=dayWord(mv,today);
+  let req=0,done=0,lit=0,strip='';const counts={},moods={};
+  for(let i=0;i<7;i++){
+    const d=addDays(ws,i), wd=parse(d).getDay(), m=moodOf(d);
+    let c='future',txt='',lab='coming up';
+    if(d<=today){
+      const it=countable(d);req+=it.length;done+=it.filter(t=>tick(d,t.id)).length;
+      live().forEach(t=>{if(tick(d,t.id))counts[t.id]=(counts[t.id]||0)+1});
+      const v=dayDone(d);
+      if(v===1){c='lit';txt='🔥';lab='routine done';lit++}else if(v===null){c='rest';txt='–';lab='nothing due, or skipped'}else if(d===today){c='pending';lab='still to do'}else{c='miss';lab='missed'}
+    }
+    if(m)moods[m]=(moods[m]||0)+1;
+    strip+='<span><i class="'+c+'" role="img" aria-label="'+LONG[wd]+': '+lab+(m?', felt '+moodN(m):'')+'">'+txt+'</i><b aria-hidden="true">'+DAYS[wd].charAt(0)+'</b><em aria-hidden="true">'+(m?moodE(m):'')+'</em></span>';
+  }
+  const pct=req?Math.round(done/req*100):null;
+  const head=pct===null?'A fresh week is coming':pct>=90?'What a week! 🎉':pct>=70?'Solid week. Nicely sorted.':pct>=40?'Not bad at all. Every tick counts.':pct>0?'A quieter week, and that\'s fine.':'A fresh week is coming';
+  const topId=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0], top=topId&&S.tasks[topId];
+  const mk=Object.keys(moods).map(Number).sort((a,b)=>moods[b]-moods[a]||b-a)[0];
+  const tdn=liveTodos().filter(t=>t.done&&iso(new Date(t.done))>=ws&&iso(new Date(t.done))<=we).length;
+  const trn=Object.values(S.awards).filter(a=>{const x=iso(new Date(a.at));return x>=ws&&x<=we}).length;
+  let h='<section class="sorthead"><h2>'+head+'</h2>'+
+    (top?'<p>⭐ Star habit: <b>'+esc(top.name)+'</b>, '+plural(counts[topId],'time')+'.</p>':'')+
+    (mk?'<p>Your week felt mostly '+moodE(mk)+' '+moodN(mk).toLowerCase()+'.</p>':'')+
+    '<div class="fweek">'+strip+'</div></section>';
+  h+='<div class="stats">'+
+    '<div class="stat s-r1"><b>'+(pct===null?'–':pct+'%')+'</b><span>of your routine done</span></div>'+
+    '<div class="stat s-r3"><b>'+lit+'</b><span>'+(lit===1?'day':'days')+' with your whole routine done</span></div>'+
+    '<div class="stat s-todo"><b>'+tdn+'</b><span>'+(tdn===1?'to-do':'to-dos')+' ticked off</span></div>'+
+    '<div class="stat s-r4"><b>'+trn+'</b><span>'+(trn===1?'trophy':'trophies')+' earned</span></div></div>';
+  const loose=liveTodos().filter(t=>!t.done&&t.due&&t.due<=we).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:byPri(a,b));
+  h+='<section class="sect"><h2>Loose ends</h2>'+(loose.length
+    ?'<p class="fine">To-dos from this week that didn\'t get done. Tick them off, move them to '+mvw+', or drop them.</p><div class="rows">'+loose.map(t=>'<div class="lrow p-'+t.priority+'"><div class="tx"><b>'+esc(t.title)+'</b><small>'+PRINAME[t.priority]+' priority · '+dueBit(t,today)+'</small></div>'+
+        '<div class="btns"><button type="button" class="secondary small" id="sdone-'+t.id+'" data-sdone="'+t.id+'">Done</button><button type="button" class="secondary small" id="smove-'+t.id+'" data-smove="'+t.id+'">Move to '+mvw+'</button><button type="button" class="secondary small" id="sdrop-'+t.id+'" data-sdrop="'+t.id+'">Drop it</button></div></div>').join('')+'</div>'+
+      (loose.length>1?'<div class="btns"><button type="button" class="secondary" id="smove-all" data-smoveall="1">Move them all to '+mvw+'</button></div>':'')
+    :'<div class="blank"><p>No loose ends. Nice. ✨</p></div>')+'</section>';
+  const ns=addDays(ws,7), up=[];
+  for(let i=0;i<7;i++){
+    const d=addDays(ns,i);
+    if(d<today)continue;
+    live().filter(t=>t.repeat.type==='monthly'&&isScheduled(t,d)).forEach(t=>up.push([d,esc(t.name),repeatText(t)]));
+    liveTodos().filter(t=>!t.done&&t.due===d).sort(byPri).forEach(t=>up.push([d,esc(t.title),PRINAME[t.priority]+' priority to-do']));
+  }
+  const usual=live().filter(t=>t.repeat.type!=='monthly').length;
+  h+='<section class="sect"><h2>Next week</h2>'+(up.length?'<ul class="uplist">'+up.map(x=>'<li><time>'+fmt(x[0])+'</time><span>'+x[1]+'<small>'+x[2]+'</small></span></li>').join('')+'</ul>':'<div class="blank"><p>Nothing special coming up.</p></div>')+
+    (usual?'<p class="fine">Plus your usual routine of '+plural(usual,'task')+'.</p>':'')+'</section>';
+  h+=S.prefs.sortDone===ws
+    ?'<div class="note"><span>You\'ve done this week\'s Sunday Sort. ✓</span><div class="btns"><button type="button" class="secondary" id="sort-close2" data-closesort="1">Close</button></div></div>'
+    :'<button type="button" class="primary" id="sort-finish" data-sortfinish="1">Finish my Sunday Sort</button>';
+  return h+syncFoot();
+}
+
 /* ---------- render ---------- */
 function heroPlain(title,sub,lead,extra){
   return topline(lead||'')+'<h1 class="herotitle">'+title+'</h1><p class="herosub">'+sub+'</p>'+(extra||'');
@@ -1721,11 +2066,13 @@ function render(){
   else if(tab==='routine'){const n=live().length;hero=heroPlain('Routine',n?plural(n,'task')+' on repeat. Tap one to change it.':'The things you do every day, week or month.',GEAR);view=viewRoutine()}
   else if(tab==='todo'){const o=liveTodos().filter(t=>!t.done),hi=o.filter(t=>t.priority==='high').length;hero=heroPlain('To do',o.length?plural(o.length,'thing')+' to do'+(hi?', '+hi+' high priority':'')+'.':'Nothing on your list.',GEAR,searchField());view=viewTodo()}
   else if(tab==='progress'){hero=heroPlain('Progress','Your streaks, and how your last 4 weeks have gone.',GEAR);view=viewProgress()}
-  else if(tab==='settings'){hero=heroPlain('Settings','Backups, colours, reminders, times of day and your name.','<button type="button" class="pill go" id="settings-done" data-closesettings="1">Done</button>');view=viewSettings()}
+  else if(tab==='sort'){const ws=sortWeek(today);hero=heroPlain('The Sunday Sort',fmt(ws)+' to '+fmt(addDays(ws,6))+'. Look back, tidy up, get set.','<button type="button" class="pill go" id="sort-close" data-closesort="1">Close</button>');view=viewSort()}
+  else if(tab==='settings'){hero=heroPlain('Settings','Backups, colours, sounds, reminders, times of day and your name.','<button type="button" class="pill go" id="settings-done" data-closesettings="1">Done</button>');view=viewSettings()}
   else{hero=heroToday(date,today);view=viewToday()}
   document.getElementById('hero').innerHTML=hero;
   document.getElementById('view').innerHTML=view;
-  const cur=(tab==='edit'||tab==='tedit'||tab==='settings')?prevTab:tab;
+  if(tab==='progress')seeTrophies();
+  const cur=(tab==='edit'||tab==='tedit'||tab==='settings'||tab==='sort')?prevTab:tab;
   document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.tab===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   just=null;
   hydrate();
@@ -1734,7 +2081,7 @@ function render(){
 }
 function renderBg(){
   const a=document.activeElement;
-  if(drag||sw||tab==='edit'||tab==='tedit'||(a&&(a.type==='time'||a.type==='date'||a.id==='quick-input'||a.id==='todo-input'||a.id==='todo-search'||a.id==='set-name'))){stale=true;return}
+  if(drag||sw||tab==='edit'||tab==='tedit'||(a&&(a.type==='time'||a.type==='date'||a.id==='quick-input'||a.id==='todo-input'||a.id==='todo-search'||a.id==='day-note'||a.id==='set-name'))){stale=true;return}
   render();
 }
 
@@ -1742,32 +2089,37 @@ function renderBg(){
 document.addEventListener('change',e=>{
   const t=e.target, ds=t.dataset;
   if(ds.item){
-    const d=ds.date, before=dayState(d), L=S.logs[d]||(S.logs[d]={t:{}});
-    if(!L.t)L.t={};
+    const d=ds.date, before=dayState(d), u=beginUndo(), L=dayLog(d);
     if(t.checked){L.t[ds.item]=Date.now();just=ds.item;if(L.s)delete L.s[ds.item]}else delete L.t[ds.item];
     touch();
-    if(t.checked)cheer(d,'t-'+ds.item,before,S.tasks[ds.item]);
+    if(t.checked)cheer(d,'t-'+ds.item,before,S.tasks[ds.item],u);
+    else if(swipeNow)toast('↩️ Unticked: '+((S.tasks[ds.item]||{}).name||''),u);
   }else if(ds.tdone){
     const td=S.todos[ds.tdone];if(!td)return;
     if(tab==='todo'){
-      td.done=t.checked?Date.now():0;saveLocal();
-      if(!t.checked){render();return}
+      const u=beginUndo();
+      td.done=t.checked?Date.now():0;saveLocal();scheduleTrophies();
+      if(!t.checked){render();if(swipeNow)toast('↩️ Back on your list: '+td.title,u);return}
       const row=t.closest('.trow');sparkAt(t);buzz();
-      toast(groupList(td.priority).length?CHEERS[Math.floor(Math.random()*CHEERS.length)]:'🎉 '+PRINAME[td.priority]+' priority all sorted!');
+      const sorted=!groupList(td.priority).length;
+      sound(sorted?'card':'tick');
+      toast(sorted?'🎉 '+PRINAME[td.priority]+' priority all sorted!':CHEERS[Math.floor(Math.random()*CHEERS.length)],u);
       if(row&&!reduced())row.classList.add('leaving');
       setTimeout(render,reduced()?0:380);
     }else{
-      const d=viewDate||todayIso(), before=dayState(d);
+      const d=viewDate||todayIso(), before=dayState(d), u=beginUndo();
       td.done=t.checked?Date.now():0;if(t.checked)just=td.id;
       touch();
-      if(t.checked)cheer(d,'tt-'+td.id,before,null);
+      if(t.checked)cheer(d,'tt-'+td.id,before,null,u,td.title);
+      else if(swipeNow)toast('↩️ Unticked: '+td.title,u);
     }
   }else if(ds.citem){
     const p=ds.citem.split('|'), td=S.todos[p[0]], it=td&&(td.items||[]).find(i=>i.id===p[1]);if(!it)return;
-    const was=td.items.every(i=>i.done);
+    const was=td.items.every(i=>i.done), u=beginUndo();
     it.done=t.checked;touch();
-    if(t.checked){sparkAt(document.getElementById(t.id),8,30);buzz();if(!was&&td.items.every(i=>i.done))toast('☑️ Checklist done: '+td.title)}
+    if(t.checked){sparkAt(document.getElementById(t.id),8,30);buzz();if(!was&&td.items.every(i=>i.done)){sound('card');toast('☑️ Checklist done: '+td.title,u)}else sound('tick')}
   }else if(ds.gic!==undefined&&tdraft){const it=tdraft.items[Number(ds.gic)];if(it)it.done=t.checked}
+  else if(ds.sound){S.prefs.sound=t.checked;saveLocal();if(t.checked)sound('tick')}
   else if(ds.time&&t.value){S.prefs.times[ds.time]=t.value;quiet()}
   else if(ds.cal){
     if(t.type==='checkbox'){S.prefs.cal[ds.cal]=t.checked;calMsg='';touch()}
@@ -1787,6 +2139,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='todo-search'){todoSearch=t.value;applySearch()}
   else if(t.id==='quick-input')quickText=t.value;
   else if(t.id==='todo-input')todoQuick=t.value;
+  else if(t.dataset.daynote){const L=dayLog(t.dataset.daynote), v=t.value.slice(0,140);if(v.trim())L.n=v;else delete L.n;quiet()}
   else if(t.dataset.pref){S.prefs[t.dataset.pref]=t.value.slice(0,30);saveLocal()}
 });
 document.addEventListener('keydown',e=>{
@@ -1830,6 +2183,22 @@ document.addEventListener('click',e=>{
   if(!b)return;
   const ds=b.dataset, today=todayIso();
   if(ds.closeview){closeViewer();return}
+  if(ds.undo){doUndo();return}
+  if(ds.count){bumpCount(ds.date,ds.count,1);return}
+  if(ds.uncount){bumpCount(ds.date,ds.uncount,-1);return}
+  if(ds.mood){const d=viewDate||today, L=dayLog(d), k=Number(ds.mood);if(L.m===k)delete L.m;else L.m=k;touch();if(L.m){const mb=document.getElementById('mood-'+k);sparkAt(mb,10,40);sound('count',k*2)}return}
+  if(ds.sort){if(tab!=='sort'){prevTab=tab;tab='sort';enterNext=true;render();window.scrollTo(0,0)}return}
+  if(ds.closesort){tab=prevTab||'today';enterNext=true;render();window.scrollTo(0,0);return}
+  if(ds.sortfinish){S.prefs.sortDone=sortWeek(today);S.prefs.sortCount=(S.prefs.sortCount||0)+1;tab=prevTab||'today';enterNext=true;touch();window.scrollTo(0,0);rain();sound('all');toast('🧺 Sunday sorted! Have a great week.');return}
+  if(ds.sdone||ds.smove||ds.sdrop){
+    const id=ds.sdone||ds.smove||ds.sdrop, t=S.todos[id];if(!t)return;
+    const u=beginUndo(), mv=sortMoveTo(today);
+    if(ds.sdone){t.done=Date.now();touch();sound('tick');toast('✅ Ticked off: '+t.title,u)}
+    else if(ds.smove){t.due=mv;touch();sound('skip');toast('📅 Moved to '+dayWord(mv,today)+': '+t.title,u)}
+    else{t.removed=true;later(t.photos);touch();sound('skip');toast('🗑️ Dropped: '+t.title,u)}
+    return;
+  }
+  if(ds.smoveall){const we=addDays(sortWeek(today),6), mv=sortMoveTo(today), list=liveTodos().filter(t=>!t.done&&t.due&&t.due<=we);if(!list.length)return;const u=beginUndo();list.forEach(t=>{t.due=mv});touch();sound('skip');toast('📅 Moved '+plural(list.length,'to-do')+' to '+dayWord(mv,today),u);return}
   if(ds.tab){
     if(tdraft)closeTodo(true);
     draft=null;confirmClear=false;confirmDone=false;calMsg='';pendingRestore=null;restoreMsg='';todoSearch='';enterNext=tab!==ds.tab;tab=ds.tab;render();window.scrollTo(0,0);return;
@@ -1863,13 +2232,15 @@ document.addEventListener('click',e=>{
   if(ds.clearex){
     if(ds.clearex==='yes'){
       confirmClear=false;
-      const keys=live().filter(t=>t.example).map(t=>{t.removed=true;return 'task-'+t.id}).concat(liveTodos().filter(t=>t.example).map(t=>{t.removed=true;dropAssets(t.photos);return 'todo-'+t.id}));
-      touchMany(keys);
+      const u=beginUndo();
+      live().filter(t=>t.example).forEach(t=>{t.removed=true});
+      liveTodos().filter(t=>t.example).forEach(t=>{t.removed=true;later(t.photos)});
+      touch();toast('Examples removed',u);
     }else{confirmClear=ds.clearex==='ask';render()}
     return;
   }
   if(ds.cleardone){
-    if(ds.cleardone==='yes'){confirmDone=false;touchMany(liveTodos().filter(t=>t.done).map(t=>{t.removed=true;dropAssets(t.photos);return 'todo-'+t.id}))}
+    if(ds.cleardone==='yes'){confirmDone=false;const u=beginUndo(), list=liveTodos().filter(t=>t.done);list.forEach(t=>{t.removed=true;later(t.photos)});touch();sound('skip');toast('🧹 Cleared '+plural(list.length,'done to-do'),u)}
     else{confirmDone=ds.cleardone==='ask';render()}
     return;
   }
@@ -1899,7 +2270,7 @@ document.addEventListener('click',e=>{
     if(ds.tdel){
       if(ds.tdel==='yes'){
         const t=S.todos[d.id];
-        if(t){t.removed=true;dropAssets(t.photos.concat(d.newPhotos));d.newPhotos=[];d.saved=true;closeTodo(true);touch('todo-'+t.id)}
+        if(t){const u=beginUndo();t.removed=true;later(t.photos);dropAssets(d.newPhotos);d.newPhotos=[];d.saved=true;closeTodo(true);touch();sound('skip');toast('🗑️ Deleted: '+t.title,u)}
       }else{d.confirmDel=ds.tdel==='ask';render()}
       return;
     }
@@ -1908,13 +2279,13 @@ document.addEventListener('click',e=>{
   if(ds.slot){draft.slot=ds.slot;render();return}
   if(ds.type){draft.type=ds.type;draft.err='';render();return}
   if(ds.mode){draft.mode=ds.mode;render();return}
-  if(ds.skipone){const on=!skipped(draft.skipOn,draft.id);setSkip(draft.skipOn,draft.id,on);saveLocal();render();toast(on?'💤 Skipped. Your streak is safe.':'Skip undone');return}
+  if(ds.skipone){const u=beginUndo(), on=!skipped(draft.skipOn,draft.id);setSkip(draft.skipOn,draft.id,on);saveLocal();render();sound('skip');toast(on?'💤 Skipped. Your streak is safe.':'Skip undone',u);return}
   if(ds.wd){const w=Number(ds.wd),i=draft.days.indexOf(w);if(i>=0)draft.days.splice(i,1);else draft.days.push(w);render();return}
-  if(ds.step){const p=ds.step.split(':'),k=p[0],lim=k==='n'?[2,60]:[1,7];draft[k]=Math.max(lim[0],Math.min(lim[1],draft[k]+Number(p[1])));render();return}
+  if(ds.step){const p=ds.step.split(':'),k=p[0],lim=k==='n'?[2,60]:k==='count'?[1,50]:[1,7];draft[k]=Math.max(lim[0],Math.min(lim[1],draft[k]+Number(p[1])));render();return}
   if(ds.clear){draft[ds.clear]='';render();return}
   if(ds.cancel){closeEditor();return}
   if(ds.del){
-    if(ds.del==='yes'){const t=S.tasks[draft.id];if(t){t.removed=true;closeEditor(true);touch('task-'+t.id)}}
+    if(ds.del==='yes'){const t=S.tasks[draft.id];if(t){const u=beginUndo();t.removed=true;closeEditor(true);touch();sound('skip');toast('🗑️ Deleted: '+t.name,u)}}
     else{draft.confirmDel=ds.del==='ask';render()}
   }
 });
@@ -1982,16 +2353,17 @@ function swipeAct(row,dir){
   const kind=row.dataset.swipe, id=row.dataset.id, today=todayIso(), date=row.dataset.date||today;
   if(dir==='r'){
     swipeReset(row);
+    if(kind==='task'&&S.tasks[id]&&S.tasks[id].count){swipeNow=true;bumpCount(date,id,1);swipeNow=false;return}
     const cb=document.getElementById((kind==='task'?'t-':tab==='todo'?'td-':'tt-')+id);
     if(!cb||cb.disabled){render();return}
-    cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));
+    swipeNow=true;cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));swipeNow=false;
     return;
   }
-  if(kind==='task'){const on=!skipped(date,id);setSkip(date,id,on);touch();toast(on?'💤 Skipped. Your streak is safe.':'Skip undone');return}
+  if(kind==='task'){const u=beginUndo(), on=!skipped(date,id);setSkip(date,id,on);touch();sound('skip');toast(on?'💤 Skipped. Your streak is safe.':'Skip undone',u);return}
   const t=S.todos[id];if(!t||t.done){render();return}
   const tmr=addDays(today,1), base=tab==='todo'?(t.due||today):date;
   let nd=addDays(base,1);if(nd<tmr)nd=tmr;
-  t.due=nd;touch();toast('📅 Moved to '+(nd===tmr?'tomorrow':fmt(nd)));
+  const u=beginUndo();t.due=nd;touch();sound('skip');toast('📅 Moved to '+(nd===tmr?'tomorrow':fmt(nd)),u);
 }
 function swipeDone(cancel){
   const s=sw;sw=null;
@@ -2044,6 +2416,8 @@ function clock(){
 }
 applyTheme();
 render();
+/* trophies already earned before this version: award them quietly and say so once */
+{const got=checkTrophies(true);if(got.length)setTimeout(()=>toast('🏆 '+(got.length===1?'You\'ve earned a trophy':'You\'ve already earned '+got.length+' trophies')+'. See them in Progress.'),900)}
 lastMin=todayIso()+' '+nowMins();
 setInterval(clock,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock()});

@@ -1,6 +1,6 @@
 # Sortd!
 
-A pastel daily planner that runs in your browser. Build a routine that repeats, keep a to-do list with priorities and checklists, tick things off as you go, keep your streak alight, and get calendar reminders on your phone. It works offline once you've opened it, and you can back everything up to a single file.
+A pastel daily planner that runs in your browser. Build a routine that repeats, keep a to-do list with priorities and checklists, tick things off as you go, keep your streak alight, collect trophies, and get calendar reminders on your phone. It works offline once you've opened it, and you can back everything up to a single file.
 
 The whole app is one HTML file, plus a small offline helper, icons and fonts. There's no build step, no framework, no server and no account.
 
@@ -15,6 +15,13 @@ The whole app is one HTML file, plus a small offline helper, icons and fonts. Th
 - Ticking a task records the time you did it. Tasks you've done 2 or more times in a row show their own flame and count.
 - To-dos that are due today, or overdue, appear here until you tick them off.
 - The quick add box adds a to-do for the day you're looking at.
+- **How's today going?** At the bottom of the day, tap one of 5 faces (Rough, Meh, Okay, Good or Great) and add one line about your day if you like. Tap the face again to clear it. You can fill it in for past days too, and the faces show on the month calendar.
+- On Sundays, a card invites you to do **The Sunday Sort** (see below). If you miss it, it's still there on Monday.
+
+**Undo**
+- After you swipe, delete, skip, clear or tick something off from a message, the message has an **Undo** button for 5 seconds.
+- Undo puts things back exactly as they were, including a deleted to-do's photos. Photos are only deleted once the 5 seconds are up.
+- Making another change ends the chance to undo the one before.
 
 **Swipe actions**
 - Swipe a task or to-do right to tick it off. Swipe a ticked one right to undo it.
@@ -33,6 +40,7 @@ The whole app is one HTML file, plus a small offline helper, icons and fonts. Th
 - A times-a-week task (for example, gym 3 times a week) shows every day until you've hit that week's target.
 - Monthly tasks can be on a date (for example, the 1st, or the last day) or on a weekday (for example, the second Tuesday, or the last Friday). Handy for bills and bins. If you pick the 29th, 30th or 31st, it falls on the last day of shorter months. The editor shows the next 3 dates so you can check it.
 - Each task can have a note, a set time, a start date and an end date.
+- **Count-up habits:** under **Count it**, set how many times a day (up to 50), and what you're counting, like glasses. On Today the task shows a ring. Tap it to add one, or tap the minus to take one off. It's ticked off when the ring is full, and counts for your streaks like any other task. Swiping it right adds one too.
 
 **To do**
 - One-off things, grouped by High, Medium and Low priority.
@@ -49,11 +57,27 @@ The whole app is one HTML file, plus a small offline helper, icons and fonts. Th
 - This week's routine completion, days with everything done, your longest habit run, and to-dos ticked off this week.
 - A 4-week calendar shaded by how much you got done.
 - A strip for each habit showing done, skipped, missed and not-due days, with your current run, best run and hit rate.
+- A button to open **The Sunday Sort** any time.
+- Your trophy shelf.
+
+**Trophies**
+- 17 trophies to collect, such as First tick, On fire (a 7-day streak), Perfect week, Early bird (a morning task before 7am), Century (100 ticks), Clean sweep (50 to-dos), Dear diary (7 moods logged), Rest day (skipping when you need to) and Sunday sorted.
+- When you earn one, a message pops up with a chime and confetti. A pink dot on the Progress tab shows there's something new, and new ones are marked **New** on the shelf.
+- Trophies you'd already earned before this version are awarded when you first open it.
+- Locked trophies show what you need to do to earn them. Once earned, a trophy stays, even if you later delete the task behind it.
+
+**The Sunday Sort**
+- A weekly look back and tidy-up. It covers Monday to Sunday: this week if it's Sunday, otherwise last week.
+- **Your week:** a headline, your star habit, how your week mostly felt, each day's flame and mood, your routine score, days fully done, to-dos ticked off and trophies earned.
+- **Loose ends:** to-dos from that week that didn't get done. Tick each one off, move it to Monday (or today, if Monday has passed), or drop it. **Move them all** does the lot. All of these can be undone.
+- **Next week:** monthly tasks and to-dos coming up, plus how many routine tasks you'll be doing.
+- **Finish my Sunday Sort** marks the week as done, with confetti, and hides the card on Today.
 
 **Settings**
 
 Tap the sliders button at the top of any tab. It has:
 - **Backup:** save and restore a backup file.
+- **Sounds:** turn the tick-off chimes on or off.
 - **Colours:** choose an accent colour (Ink, Grape, Ocean, Forest, Berry or Tangerine) for buttons, the selected day and the tab bar, and a pastel for each part of the day from 10 options. Each has a matching dark mode version. **Reset colours** goes back to the defaults.
 - **Calendar reminders:** save your routine and to-dos as a calendar file.
 - **Times of day:** when each part of the day starts.
@@ -68,6 +92,7 @@ Tap the sliders button at the top of any tab. It has:
 - Habit milestones (3, 5, 7, 10, 14, 21 and 30 in a row, and more) get their own message.
 - Ticking off the last item in a checklist shows "Checklist done".
 - Ticked to-dos slide out of their list on the To do tab.
+- Each of these plays a little chime: a ding for a tick, a rising note for each count on a count-up habit, a short tune for a finished part of the day, and a bigger one for a lit streak, an all-sorted day or a trophy. The sounds are made by the browser, so there are no sound files. Turn them off in **Settings → Sounds**.
 - If your device has reduce motion turned on, the movement and confetti are switched off. The messages still appear.
 
 **How streaks count**
@@ -111,7 +136,7 @@ In **Settings**, under **Calendar reminders**:
 
 Everything in Sortd! lives in your browser, so save a backup now and then.
 
-**Saving a backup:** in **Settings**, under **Backup**, tap **Save backup**. You get a file called something like `sortd-backup-2026-12-21.json`, with your routine, ticks, skips, to-dos, settings, colours and (if ticked) photos. On iPhone, save it somewhere safe like iCloud Drive. On phones that support it, **Share…** opens the share sheet instead.
+**Saving a backup:** in **Settings**, under **Backup**, tap **Save backup**. You get a file called something like `sortd-backup-2026-12-21.json`, with your routine, ticks, counts, skips, moods and notes, to-dos, trophies, settings, colours and (if ticked) photos. On iPhone, save it somewhere safe like iCloud Drive. On phones that support it, **Share…** opens the share sheet instead.
 
 **Restoring:** tap **Restore from a backup** and choose the file. Sortd! shows when the backup was saved and what's in it, then asks before replacing anything. Restoring **replaces** everything on that device. It doesn't merge.
 
@@ -149,7 +174,7 @@ Then go to http://localhost:8000.
 
 Everything is saved **in the browser on that device**:
 
-- Tasks, ticks, skips, to-dos and settings (including your colours) are saved in `localStorage`.
+- Tasks, ticks, counts, skips, moods, to-dos, trophies and settings (including your colours) are saved in `localStorage`.
 - Photos are saved in IndexedDB, after being shrunk to a maximum of 1600 px on the longest side.
 
 This means:
@@ -179,13 +204,16 @@ README.md
 ## Technical notes
 
 - The fonts are Bricolage Grotesque and Nunito (Latin character set), stored in `fonts/`. Both are under the SIL Open Font License, and their licence files must stay with them.
-- Nothing loads from other websites. Animations use CSS and the Web Animations API.
+- Nothing loads from other websites. Animations use CSS and the Web Animations API. Sounds are made with the Web Audio API.
 - `sw.js` keeps the files listed in `ASSETS` on the device. **If you change any file other than `index.html`, change `CACHE` in `sw.js`** (for example to `sortd-v2`) so phones pick up the new version. Changes to `index.html` are picked up automatically when online.
 - A backup is a JSON file with the app's data and, optionally, photos encoded as text, so backups with lots of photos can be several MB.
 - Data is stored under the `localStorage` key `rinse-repeat-routine-v1`, a leftover from the app's earlier name. Changing it would lose data that's already saved.
 - Minimised lists are stored under `sortd-folded`, the week or month choice under `sortd-calview`, whether you've swiped yet (which hides the swipe tip) under `sortd-swiped`, and photos in the IndexedDB database `sortd-photos`.
 - Routine tasks repeat by these rule types: `daily`, `weekdays`, `days`, `every`, `weekly` and `monthly`. A monthly rule has `mode` `date` (with `md`, 1 to 31, or -1 for the last day) or `weekday` (with `ord`, 1 to 4 or -1 for the last, and `wday`, 0 for Sunday to 6). The calendar file turns them into standard `RRULE`s. A 29th, 30th or 31st becomes `BYMONTHDAY=28,...;BYSETPOS=-1` so it lands on the last day of shorter months.
-- Ticks are saved per day under `logs[date].t`, and skips under `logs[date].s`.
+- Each day's log in `logs[date]` has ticks in `t`, skips in `s`, counts for count-up habits in `c`, the mood (1 to 5) in `m` and the note in `n`. A count-up habit is ticked in `t` once its count reaches the task's `count`, so streaks and progress treat it like any other task. The task's `unit` is the word for what's counted.
+- Earned trophies are in `awards`, as `{key: {at, seen}}`. The trophy list and the rule for each are in `TROPHIES` in `index.html`.
+- The last finished Sunday Sort is in `prefs.sortDone` (the Monday that week started), and sounds on or off in `prefs.sound`.
+- Undo keeps a copy of your tasks, logs and to-dos from just before the change. It isn't saved, so it's gone if you close the app.
 - Your colour choices are in `prefs.colors`. They're applied by a small `<style id="theme-custom">` that overrides the colour tokens for light and dark mode.
 - Each to-do has a `priority` (`high`, `med` or `low`), an optional `due` date, and `items` (the checklist), `links`, `phones` and `photos` lists.
 - A to-do's place in its list comes from its `order` number, which is set when you drag it. Until then, it uses the time it was added, so new to-dos go to the bottom.
@@ -198,6 +226,8 @@ README.md
 - Backups are manual. Sortd! reminds you, but it can't save one for you.
 - The **Call** button on a phone number depends on your device allowing `tel:` links. **Copy** always works.
 - In Safari, starting a swipe at the very left edge of the screen can go back a page instead. Start the swipe on the row itself.
+- On iPhone, you may not hear the chimes when your phone is on silent. The first sound plays after your first tap, as browsers don't allow sound before that.
+- Undo only covers your last change, and only for 5 seconds.
 
 ## Licence
 
